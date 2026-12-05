@@ -15,10 +15,14 @@ def test_create_user_calls_celery(monkeypatch):
 
     email = "claudio@example.com"
     create_user("Claudio", email, "123")
-    
 
+    mock_apply_async.assert_called_once()
 
-    mock_apply_async.assert_called_once_with(
-        args=[email],
-        queue="high"
-    )
+    _, kwargs = mock_apply_async.call_args
+
+    assert kwargs['queue'] == "high"
+
+    args = kwargs['args']
+
+    assert args[0] == email
+    assert "verify-email?token=" in args[1]
