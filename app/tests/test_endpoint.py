@@ -7,7 +7,7 @@ client = TestClient(api)
 def test_forgot_password_endpoint():
 
     response = client.post(
-        "/users/forgot-password",
+        "/auth/forgot-password",
         json={
             "email": "teste@email.com"
         }
