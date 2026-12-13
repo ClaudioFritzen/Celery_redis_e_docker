@@ -2,9 +2,11 @@
 
 from fastapi import FastAPI
 
+import app
 from app.tasks.tasks import add
 from app.tasks.tasks import process_payment
 from app.celery_app import app as celery_app
+from fastapi.middleware.cors import CORSMiddleware
 from app.routers import (
     user,
     auth
@@ -13,6 +15,14 @@ from app.routers import (
 api = FastAPI()
 api.include_router(user.router)
 api.include_router(auth.router)
+
+api.add_middleware(
+    CORSMiddleware,
+    allow_origins=['*'],  # Liberando qualquer origem (localhost/127.0.0.1)
+    allow_credentials=True,
+    allow_methods=['*'],
+    allow_headers=['*'],
+)
 
 @api.post('/add')
 async def run_add(x:int, y:int):
