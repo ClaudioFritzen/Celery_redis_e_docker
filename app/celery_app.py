@@ -1,11 +1,13 @@
 from celery import Celery
 from kombu import Queue
+from app.settings import get_broker_settings
 
+broker_settings = get_broker_settings()
 
 app = Celery(
     'hello_celery',
-    broker='amqp://guest:guest@rabbitmq:5672//',
-    backend='rpc://',
+    broker=broker_settings.CELERY_BROKER_URL,
+    backend=broker_settings.CELERY_RESULT_BACKEND,
     #backend='redis://redis_queue:6379/1',
 )
 
