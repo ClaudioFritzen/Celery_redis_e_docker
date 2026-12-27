@@ -2,6 +2,8 @@ from app.services.email_verification_service import create_verification_token
 from app.tasks.email_tasks import send_confirmation_email
 from app.tasks.email_recuperação import send_reset_email_task
 from app.services.password_reset_service import create_reset_token, validate_token
+from uuid import uuid4
+from datetime import datetime, timezone
 
 
 banco = []  # Simulando um banco de dados em memória
@@ -9,7 +11,15 @@ banco = []  # Simulando um banco de dados em memória
 def create_user(name: str, email: str, password: str):
 
     # aqui salvamos no banco
-    user = {"id": len(banco) + 1, "name": name, "email": email, "password": password, "email_verified": False}
+    user = {
+        "id": uuid4(), 
+        "name": name, 
+        "email": email, 
+        "password": password, 
+        "email_verified": False,
+        "is_active": True, 
+        "created_at": datetime.now(timezone.utc)}
+    
     banco.append(user)
 
     # chamamos a função para criar o token de verificação de email
