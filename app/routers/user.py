@@ -1,17 +1,16 @@
 
 from fastapi import APIRouter
-from app.models.models import UserCreate
+from app.schema.user_create import UserCreate
+from app.schema.user_response import UserResponse
 from app.services.email_service import send_email
 from app.services.user_service import create_user
 from app.services.user_service import banco
 
 router = APIRouter(tags=["users"], prefix="/users")
 
-@router.get('/')
+@router.get('/', response_model=list[UserResponse])
 async def get_users():
-    return {"message": "List of users", "users": banco}
-
-
+    return banco
 
 @router.post('/new_user')
 async def create_user_route(user: UserCreate):
