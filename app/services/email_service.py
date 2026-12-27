@@ -1,11 +1,12 @@
 import smtplib
 from email.mime.text import MIMEText
-
-from app.settings import settings
+from app.settings import get_smtp_settings
 
 
 def send_email(to_email: str, subject: str, body: str):
 
+    settings = get_smtp_settings()
+    
     msg = MIMEText(body)
 
     msg["Subject"] = subject
