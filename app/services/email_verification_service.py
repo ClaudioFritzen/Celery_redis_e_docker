@@ -1,6 +1,6 @@
 from secrets import token_urlsafe
 from hashlib import sha256
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 email_verification_tokens = {}
 
@@ -18,17 +18,18 @@ def create_verification_token(user_id: int) -> str:
 
     email_verification_tokens[token_hash] = {
         'user_id': user_id,
-        'expires_at': datetime.utcnow() + timedelta(hours=1),  # Token expira em 1 hora
+        'expires_at': datetime.now(timezone.utc) + timedelta(hours=1),  # Token expira em 1 hora
         'used': False
 
     }
     return token
 
 
-def validate_verification_token(token: str) -> bool:
+def validate_verification_token(token: str) -> dict | None:
+
     """
     Valida o token de verificação de email.
-    Retorna True se o token for válido, caso contrário, False.
+    Retorna o dicionário com os dados do token se for válido, caso contrário, None.
     """
     token_hash = sha256(
         token.encode('utf-8')
@@ -39,13 +40,10 @@ def validate_verification_token(token: str) -> bool:
     if not token_data:
         return None
 
-    """ if not token_data:
-        return False """
-
     if token_data['used']:
         return None
 
-    if datetime.utcnow() > token_data['expires_at']:
+    if datetime.now(timezone.utc) > token_data['expires_at']:
         return None
 
 
