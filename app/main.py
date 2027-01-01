@@ -8,13 +8,14 @@ from app.tasks.tasks import process_payment
 from app.celery_app import app as celery_app
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers import (
-    user,
-    auth
+    user
 )
+
+from app.auth.router import router as auth_router
 
 api = FastAPI()
 api.include_router(user.router)
-api.include_router(auth.router)
+api.include_router(auth_router)
 
 api.add_middleware(
     CORSMiddleware,
