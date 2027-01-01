@@ -1,4 +1,5 @@
 import re
+from pwdlib import PasswordHash
 
 
 def validade_password(value: str) -> str:
@@ -24,3 +25,17 @@ def validade_password(value: str) -> str:
         )
 
     return value
+
+password_hash = PasswordHash.recommended()
+
+def hash_password(password: str) -> str:
+    return password_hash.hash(password)
+
+def verify_password(
+        plain_password: str,
+        hashed_password: str
+    ) -> bool:
+    return password_hash.verify(
+        plain_password, 
+        hashed_password
+        )
