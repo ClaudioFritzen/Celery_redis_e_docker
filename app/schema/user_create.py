@@ -1,6 +1,6 @@
 from pydantic import BaseModel, EmailStr, Field, field_validator
+from app.auth.security import validade_password 
 
-import re
 
 class UserCreate(BaseModel):
 
@@ -22,12 +22,4 @@ class UserCreate(BaseModel):
     @classmethod
 
     def validate_password(cls, value: str) -> str:
-        if not re.search(r'[A-Z]', value):
-            raise ValueError('Password must contain at least one uppercase letter.')
-        if not re.search(r'[a-z]', value):
-            raise ValueError('Password must contain at least one lowercase letter.')
-        if not re.search(r'\d', value):
-            raise ValueError('Password must contain at least one digit.')
-        if not re.search(r'[!@#$%^&*(),.?":{}|<>]', value):
-            raise ValueError('Password must contain at least one special character.')
-        return value
+        return validade_password(value)
